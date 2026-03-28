@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jhustine Lanterna | Travel & Tourism Virtual Assistant</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0f766e;
+            --secondary: #f59e0b;
+            --accent: #ec4899;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0f172a;
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+        
+        .font-serif {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        /* Animated Background */
+        .bg-mesh {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(15, 118, 110, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(245, 158, 11, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 20%, rgba(236, 72, 153, 0.1) 0%, transparent 50%);
+            animation: meshMove 20s ease-in-out infinite;
+        }
+        
+        @keyframes meshMove {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, -30px) scale(1.1); }
+            66% { transform: translate(-20px, 20px) scale(0.9); }
+        }
+        
+        /* Floating Elements */
+        .float {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        /* Glassmorphism */
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .glass-card:hover {
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateY(-5px);
+            border-color: rgba(245, 158, 11, 0.3);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: #0f766e;
+            border-radius: 5px;
+        }
+        
+        /* Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+        
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Navigation */
+        .nav-link {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #f59e0b, #ec4899);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        /* Button Styles */
+        .btn-primary {
+            background: linear-gradient(135deg, #0f766e 0%, #134e4a 100%);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s ease;
+        }
+        
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(15, 118, 110, 0.4);
+        }
+        
+        /* Timeline */
+        .timeline-line {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, #0f766e, #f59e0b, #ec4899);
+            transform: translateX(-50%);
+        }
+        
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 16px;
+            height: 16px;
+            background: #0f766e;
+            border: 3px solid #0f172a;
+            border-radius: 50%;
+            z-index: 10;
+        }
+        
+        /* Testimonial Card */
+        .testimonial-card {
+            background: linear-gradient(135deg, rgba(15, 118, 110, 0.1) 0%, rgba(245, 158, 11, 0.05) 100%);
+            border-left: 4px solid #f59e0b;
+        }
+        
+        /* Skill Bar Animation */
+        .skill-bar {
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .skill-progress {
+            height: 100%;
+            background: linear-gradient(90deg, #0f766e, #f59e0b);
+            border-radius: 4px;
+            width: 0;
+            transition: width 1.5s ease;
+        }
+        
+        /* Typewriter Effect */
+        .typewriter {
+            border-right: 3px solid #f59e0b;
+            animation: blink 0.75s step-end infinite;
+        }
+        
+        @keyframes blink {
+            50% { border-color: transparent; }
+        }
+        
+        /* Mobile Menu */
+        .mobile-menu {
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .mobile-menu.active {
+            transform: translateX(0);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Animated Background -->
+    <div class="bg-mesh"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-compass text-2xl text-amber-500"></i>
+                    <span class="font-serif text-xl font-bold text-white">Jhustine Lanterna</span>
+                </div>
+                
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="nav-link text-sm font-medium text-gray-300 hover:text-white transition">Home</a>
+                    <a href="#about" class="nav-link text-sm font-medium text-gray-300 hover:text-white transition">About</a>
+                    <a href="#services" class="nav-link text-sm font-medium text-gray-300 hover:text-white transition">Services</a>
+                    <a href="#portfolio" class="nav-link text-sm font-medium text-gray-300 hover:text-white transition">Portfolio</a>
+                    <a href="#contact" class="nav-link text-sm font-medium text-gray-300 hover:text-white transition">Contact</a>
+                </div>
+                
+                <button onclick="toggleMobileMenu()" class="md:hidden text-white focus:outline-none">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="mobile-menu fixed top-0 right-0 w-64 h-full bg-slate-900 border-l border-white/10 md:hidden">
+            <div class="p-6">
+                <button onclick="toggleMobileMenu()" class="absolute top-4 right-4 text-white">
+                    <i class="fas fa-times text-2xl"></i>
+                </button>
+                <div class="mt-8 space-y-4">
+                    <a href="#home" onclick="toggleMobileMenu()" class="block text-lg text-gray-300 hover:text-amber-500">Home</a>
+                    <a href="#about" onclick="toggleMobileMenu()" class="block text-lg text-gray-300 hover:text-amber-500">About</a>
+                    <a href="#services" onclick="toggleMobileMenu()" class="block text-lg text-gray-300 hover:text-amber-500">Services</a>
+                    <a href="#portfolio" onclick="toggleMobileMenu()" class="block text-lg text-gray-300 hover:text-amber-500">Portfolio</a>
+                    <a href="#contact" onclick="toggleMobileMenu()" class="block text-lg text-gray-300 hover:text-amber-500">Contact</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center justify-center relative pt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-12 items-center">
+            <div class="space-y-6 reveal active">
+                <div class="inline-flex items-center space-x-2 px-4 py-2 rounded-full glass text-sm text-amber-400">
+                    <span class="w-2 h-2 bg-amber-400 rounded-full animate-pulse"></span>
+                    <span>Available for new clients</span>
+                </div>
+                
+                <h1 class="font-serif text-5xl md:text-7xl font-bold leading-tight">
+                    Your Journey <br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-teal-400 via-amber-400 to-pink-500 typewriter" id="typewriter">Starts Here</span>
+                </h1>
+                
+                <p class="text-lg text-gray-400 max-w-lg">
+                    Professional Virtual Assistant specializing in travel planning, itinerary creation, and tourism management. Let me handle the logistics while you focus on the adventure.
+                </p>
+                
+                <div class="flex flex-wrap gap-4">
+                    <a href="#contact" class="btn-primary px-8 py-4 rounded-full text-white font-semibold flex items-center space-x-2">
+                        <span>Start Your Journey</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                    <a href="#portfolio" class="px-8 py-4 rounded-full border border-white/20 text-white font-semibold hover:bg-white/5 transition flex items-center space-x-2">
+                        <span>View My Work</span>
+                        <i class="fas fa-briefcase"></i>
+                    </a>
+                </div>
+                
+                <div class="flex items-center space-x-6 pt-4 text-sm text-gray-500">
+                    <div class="flex items-center space-x-2">
+                        <i class="fas fa-check-circle text-teal-400"></i>
+                        <span>50+ Trips Planned</span>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <i class="fas fa-check-circle text-teal-400"></i>
+                        <span>24/7 Support</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="relative reveal active">
+                <div class="absolute inset-0 bg-gradient-to-r from-teal-500 to-amber-500 rounded-3xl blur-3xl opacity-20 float"></div>
+                <div class="relative glass rounded-3xl p-2">
+                    <img src="https://kimi-web-img.moonshot.cn/img/www.ziprecruiter.com/53a0a007617f4527876786ef73ee40e027e2cbb8.jpg=ws1280x960" alt="Travel Planning Professional" class="rounded-2xl w-full h-[500px] object-cover">
+                    
+                    <!-- Floating Stats Cards -->
+                    <div class="absolute -bottom-6 -left-6 glass-card p-4 rounded-2xl float" style="animation-delay: 1s;">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-12 h-12 bg-teal-500/20 rounded-full flex items-center justify-center">
+                                <i class="fas fa-map-marked-alt text-teal-400"></i>
+                            </div>
+                            <div>
+                                <p class="text-2xl font-bold text-white">15+</p>
+                                <p class="text-xs text-gray-400">Countries Covered</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="absolute -top-6 -right-6 glass-card p-4 rounded-2xl float" style="animation-delay: 2s;">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-12 h-12 bg-amber-500/20 rounded-full flex items-center justify-center">
+                                <i class="fas fa-star text-amber-400"></i>
+                            </div>
+                            <div>
+                                <p class="text-2xl font-bold text-white">98%</p>
+                                <p class="text-xs text-gray-400">Client Satisfaction</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <i class="fas fa-chevron-down text-gray-500 text-2xl"></i>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div class="relative reveal">
+                    <div class="grid grid-cols-2 gap-4">
+                        <img src="https://kimi-web-img.moonshot.cn/img/content.paulreiffer.com/d6a35e4329d63b9378fbbb271e56cc88cafaa44e.jpg" class="rounded-2xl w-full h-64 object-cover transform translate-y-8">
+                        <img src="https://kimi-web-img.moonshot.cn/img/content.paulreiffer.com/0faba2139e9443de19e3fcbcfc9fd207834d1867.jpg" class="rounded-2xl w-full h-64 object-cover">
+                    </div>
+                </div>
+                
+                <div class="space-y-6 reveal">
+                    <h2 class="font-serif text-4xl font-bold">About Me</h2>
+                    <p class="text-gray-400 leading-relaxed">
+                        I'm Jhustine Lanterna, a passionate beginner Virtual Assistant dedicated to making travel dreams come true. With a background in hospitality management and a love for exploration, I bridge the gap between wanderlust and seamless execution.
+                    </p>
+                    <p class="text-gray-400 leading-relaxed">
+                        Whether you're a busy executive needing a business trip coordinated, a family planning the perfect vacation, or a content creator seeking location research, I bring meticulous attention to detail and insider knowledge to every project.
+                    </p>
+                    
+                    <div class="grid grid-cols-2 gap-6 pt-4">
+                        <div class="space-y-2">
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-300">Itinerary Planning</span>
+                                <span class="text-amber-400">95%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-width="95%"></div>
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-300">Booking Management</span>
+                                <span class="text-amber-400">90%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-width="90%"></div>
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-300">Research</span>
+                                <span class="text-amber-400">92%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-width="92%"></div>
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-300">Customer Service</span>
+                                <span class="text-amber-400">98%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-width="98%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <h2 class="font-serif text-4xl font-bold mb-4">Services I Offer</h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">Comprehensive virtual assistance tailored for the travel and tourism industry</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="glass-card p-8 rounded-3xl reveal group cursor-pointer" onclick="showServiceDetail('itinerary')">
+                    <div class="w-16 h-16 bg-teal-500/20 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-route text-3xl text-teal-400"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-white">Itinerary Planning</h3>
+                    <p class="text-gray-400 mb-4">Custom day-by-day travel plans with optimized routes, local insights, and time management.</p>
+                    <ul class="space-y-2 text-sm text-gray-500">
+                        <li class="flex items-center space-x-2"><i class="fas fa-check text-teal-400 text-xs"></i><span>Multi-city coordination</span></li>
+                        <li class="flex items-center space-x-2"><i class="fas fa-check text-teal-400 text-xs"></i><span>Local recommendations</span></li>
+                        <li class="flex items-center space-x-2"><i class="fas fa-check text-teal-400 text-xs"></i><span>Time zone management</span></li>
+                    </ul>
+                    <button class="mt-6 text-amber-400 text-sm font-semibold flex items-center space-x-1 group-hover:translate-x-2 transition-transform">
+                        <span>Learn More</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+                
+                <!-- Service 2 -->
+                <div class="glass-card p-8 rounded-3xl reveal group cursor-pointer" style="transition-delay: 0.1s" onclick="showServiceDetail('booking')">
+                    <div class="w-16 h-16 bg-amber-500/20 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-ticket-alt text-3xl text-amber-400"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-white">Booking Management</h3>
+                    <p class="text-gray-400 mb-4">End-to-end reservation handling including flights, accommodations, and activities.</p>
+                    <ul class="space-y-2 text-sm text-gray-500">
+                        <li class="flex items-center space-x-2"><i class="fas fa-check text-amber-400 text-xs"></i><span>Price comparison</span></li>
+                        <li class="flex items-center space-x-2"><i class="fas fa-check text-amber-400 text-xs"></i><span>Cancellation protection</span></li>
+                        <li class="flex items-center space-x-2"><i class="fas fa-check text-amber-400 text-xs"></i><span>Confirmation tracking</span></li>
+                    </ul>
+                    <button class="mt-6 text-amber-400 text-sm font-semibold flex items-center space-x-1 group-hover:translate-x-2 transition-transform">
+                        <span>Learn More</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+                
+                <!-- Service 3 -->
+                <div class="glass-card p-8 rounded-3xl reveal group cursor-pointer" style="transition-delay: 0.2s" onclick="showServiceDetail('research')">
+                    <div class="w-16 h-16 bg-pink-500/20 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-search-location text-3xl text-pink-400"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-white">Travel Research</h3>
+                    <p class="text-gray-400 mb-4">In-depth destination research including visa requirements, customs, and safety updates.</p>
+                    <ul class="space-y-2 text-sm text-gray-500">
+                        <li class="flex items-center space-x-2"><i class="fas fa-check text-pink-400 text-xs"></i><span>Visa & entry requirements</span></li>
+                        <li class="flex items-center space-x-2"><i class="fas fa-check text-pink-400 text-xs"></i><span>Cultural etiquette guides</span></li>
+                        <li class="flex items-center space-x-2"><i class="fas fa-check text-pink-400 text-xs"></i><span>Safety advisories</span></li>
+                    </ul>
+                    <button class="mt-6 text-amber-400 text-sm font-semibold flex items-center space-x-1 group-hover:translate-x-2 transition-transform">
+                        <span>Learn More</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Additional Services Row -->
+            <div class="grid md:grid-cols-2 gap-8 mt-8">
+                <div class="glass-card p-6 rounded-2xl reveal flex items-center space-x-4">
+                    <div class="w-12 h-12 bg-blue-500/20 rounded-xl flex items-center justify-center flex-shrink-0">
+                        <i class="fas fa-headset text-blue-400"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-white">24/7 Travel Support</h4>
+                        <p class="text-sm text-gray-400">Emergency assistance and real-time problem solving during trips</p>
+                    </div>
+                </div>
+                
+                <div class="glass-card p-6 rounded-2xl reveal flex items-center space-x-4">
+                    <div class="w-12 h-12 bg-purple-500/20 rounded-xl flex items-center justify-center flex-shrink-0">
+                        <i class="fas fa-file-invoice-dollar text-purple-400"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-white">Expense Management</h4>
+                        <p class="text-sm text-gray-400">Budget tracking, receipt organization, and expense reporting</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <h2 class="font-serif text-4xl font-bold mb-4">Sample Work & Case Studies</h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">Real examples of itineraries and travel coordination I've created</p>
+            </div>
+            
+            <!-- Portfolio Filter -->
+            <div class="flex justify-center space-x-4 mb-12 reveal">
+                <button onclick="filterPortfolio('all')" class="px-6 py-2 rounded-full bg-teal-500/20 text-teal-400 border border-teal-500/30 hover:bg-teal-500/30 transition active-filter" data-filter="all">All</button>
+                <button onclick="filterPortfolio('leisure')" class="px-6 py-2 rounded-full glass text-gray-400 border border-white/10 hover:border-amber-500/30 transition" data-filter="leisure">Leisure</button>
+                <button onclick="filterPortfolio('business')" class="px-6 py-2 rounded-full glass text-gray-400 border border-white/10 hover:border-amber-500/30 transition" data-filter="business">Business</button>
+                <button onclick="filterPortfolio('group')" class="px-6 py-2 rounded-full glass text-gray-400 border border-white/10 hover:border-amber-500/30 transition" data-filter="group">Group</button>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" id="portfolioGrid">
+                <!-- Project 1 -->
+                <div class="portfolio-item leisure glass-card rounded-3xl overflow-hidden reveal group" data-category="leisure">
+                    <div class="relative overflow-hidden">
+                        <img src="https://kimi-web-img.moonshot.cn/img/www.mapog.com/8a6ccd222bc40fbbc732d1ff8af43955edfe71c0.jpg" class="w-full h-48 object-cover transform group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent opacity-60"></div>
+                        <div class="absolute bottom-4 left-4">
+                            <span class="px-3 py-1 bg-teal-500/80 rounded-full text-xs text-white">Leisure</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold mb-2">2-Week Japan Explorer</h3>
+                        <p class="text-sm text-gray-400 mb-4">Complete itinerary from Tokyo to Kyoto, including Ryokan bookings and JR Pass optimization.</p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-2 text-xs text-gray-500">
+                                <i class="fas fa-calendar"></i>
+                                <span>14 Days</span>
+                                <i class="fas fa-map-marker-alt ml-2"></i>
+                                <span>6 Cities</span>
+                            </div>
+                            <button onclick="showProjectDetail('japan')" class="text-amber-400 hover:text-amber-300">
+                                <i class="fas fa-external-link-alt"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 2 -->
+                <div class="portfolio-item business glass-card rounded-3xl overflow-hidden reveal group" data-category="business" style="transition-delay: 0.1s">
+                    <div class="relative overflow-hidden">
+                        <img src="https://kimi-web-img.moonshot.cn/img/cdn.prod.website-files.com/2993bb5b9467842011354487a5b290e71b4c08f4.webp" class="w-full h-48 object-cover transform group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent opacity-60"></div>
+                        <div class="absolute bottom-4 left-4">
+                            <span class="px-3 py-1 bg-blue-500/80 rounded-full text-xs text-white">Business</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold mb-2">Executive European Tour</h3>
+                        <p class="text-sm text-gray-400 mb-4">Multi-city business trip coordination across London, Paris, and Berlin with meeting logistics.</p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-2 text-xs text-gray-500">
+                                <i class="fas fa-calendar"></i>
+                                <span>5 Days</span>
+                                <i class="fas fa-briefcase ml-2"></i>
+                                <span>8 Meetings</span>
+                            </div>
+                            <button onclick="showProjectDetail('europe')" class="text-amber-400 hover:text-amber-300">
+                                <i class="fas fa-external-link-alt"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 3 -->
+                <div class="portfolio-item group glass-card rounded-3xl overflow-hidden reveal group" data-category="group" style="transition-delay: 0.2s">
+                    <div class="relative overflow-hidden">
+                        <img src="https://kimi-web-img.moonshot.cn/img/res.cloudinary.com/ce9fba49fdcf7fed2b0a4ad76e5ed0cf4c0006e0.jpg" class="w-full h-48 object-cover transform group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent opacity-60"></div>
+                        <div class="absolute bottom-4 left-4">
+                            <span class="px-3 py-1 bg-pink-500/80 rounded-full text-xs text-white">Group</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold mb-2">Bali Retreat Coordination</h3>
+                        <p class="text-sm text-gray-400 mb-4">Wellness retreat for 12 participants including villa bookings, transport, and activity scheduling.</p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-2 text-xs text-gray-500">
+                                <i class="fas fa-users"></i>
+                                <span>12 People</span>
+                                <i class="fas fa-home ml-2"></i>
+                                <span>3 Villas</span>
+                            </div>
+                            <button onclick="showProjectDetail('bali')" class="text-amber-400 hover:text-amber-300">
+                                <i class="fas fa-external-link-alt"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Testimonials -->
+            <div class="mt-24 reveal">
+                <h3 class="font-serif text-2xl font-bold text-center mb-12">Client Testimonials</h3>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="testimonial-card p-8 rounded-2xl reveal">
+                        <div class="flex items-center mb-4">
+                            <div class="flex text-amber-400 text-sm">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                        <p class="text-gray-300 italic mb-6">"Jhustine transformed our chaotic family vacation idea into a perfectly orchestrated 10-day Italy trip. Every detail was considered, from restaurant reservations to train transfers."</p>
+                        <div class="flex items-center space-x-4">
+                            <div class="w-12 h-12 bg-gradient-to-br from-teal-400 to-blue-500 rounded-full flex items-center justify-center text-white font-bold">SM</div>
+                            <div>
+                                <p class="font-semibold text-white">Sarah Mitchell</p>
+                                <p class="text-sm text-gray-500">Family Travel Client</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="testimonial-card p-8 rounded-2xl reveal" style="transition-delay: 0.1s">
+                        <div class="flex items-center mb-4">
+                            <div class="flex text-amber-400 text-sm">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                        <p class="text-gray-300 italic mb-6">"As a busy CEO, I rely on Jhustine to handle all my business travel. The efficiency and problem-solving skills are exceptional. Highly recommended!"</p>
+                        <div class="flex items-center space-x-4">
+                            <div class="w-12 h-12 bg-gradient-to-br from-amber-400 to-pink-500 rounded-full flex items-center justify-center text-white font-bold">JC</div>
+                            <div>
+                                <p class="font-semibold text-white">James Chen</p>
+                                <p class="text-sm text-gray-500">Business Executive</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 relative">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="glass rounded-3xl p-8 md:p-12 reveal">
+                <div class="text-center mb-12">
+                    <h2 class="font-serif text-4xl font-bold mb-4">Let's Plan Your Next Adventure</h2>
+                    <p class="text-gray-400">Ready to transform your travel experience? Get in touch for a free consultation.</p>
+                </div>
+                
+                <form id="contactForm" onsubmit="handleSubmit(event)" class="space-y-6">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-400 mb-2">Name</label>
+                            <input type="text" required class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white focus:border-amber-500 focus:outline-none transition" placeholder="Your name">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-400 mb-2">Email</label>
+                            <input type="email" required class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white focus:border-amber-500 focus:outline-none transition" placeholder="your@email.com">
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-400 mb-2">Trip Type</label>
+                        <select class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white focus:border-amber-500 focus:outline-none transition">
+                            <option value="" class="bg-slate-900">Select trip type</option>
+                            <option value="leisure" class="bg-slate-900">Leisure Vacation</option>
+                            <option value="business" class="bg-slate-900">Business Travel</option>
+                            <option value="group" class="bg-slate-900">Group Trip</option>
+                            <option value="other" class="bg-slate-900">Other</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-400 mb-2">Message</label>
+                        <textarea rows="4" required class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white focus:border-amber-500 focus:outline-none transition" placeholder="Tell me about your travel plans..."></textarea>
+                    </div>
+                    
+                    <button type="submit" id="submitBtn" class="w-full btn-primary py-4 rounded-xl text-white font-semibold flex items-center justify-center space-x-2">
+                        <span>Send Message</span>
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </form>
+                
+                <!-- Contact Info -->
+                <div class="grid md:grid-cols-3 gap-6 mt-12 pt-12 border-t border-white/10">
+                    <div class="text-center">
+                        <div class="w-12 h-12 bg-teal-500/20 rounded-full flex items-center justify-center mx-auto mb-3">
+                            <i class="fas fa-envelope text-teal-400"></i>
+                        </div>
+                        <p class="text-sm text-gray-400">jhustinelanterna23@gmail.com</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-12 h-12 bg-amber-500/20 rounded-full flex items-center justify-center mx-auto mb-3">
+                            <i class="fas fa-clock text-amber-400"></i>
+                        </div>
+                        <p class="text-sm text-gray-400">Response within 24h</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-12 h-12 bg-pink-500/20 rounded-full flex items-center justify-center mx-auto mb-3">
+                            <i class="fas fa-globe text-pink-400"></i>
+                        </div>
+                        <p class="text-sm text-gray-400">Worldwide Service</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
+            <div class="flex items-center space-x-2">
+                <i class="fas fa-compass text-amber-500"></i>
+                <span class="font-serif text-lg font-bold">Jhustine Lanterna</span>
+            </div>
+            
+            <div class="flex space-x-6">
+                <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-linkedin text-xl"></i></a>
+                <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-instagram text-xl"></i></a>
+                <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-twitter text-xl"></i></a>
+            </div>
+            
+            <p class="text-sm text-gray-500">© 2026 Jhustine Lanterna. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Modals -->
+    <div id="serviceModal" class="fixed inset-0 z-50 hidden">
+        <div class="absolute inset-0 bg-black/80 backdrop-blur-sm" onclick="closeModal('serviceModal')"></div>
+        <div class="absolute inset-0 flex items-center justify-center p-4">
+            <div class="glass max-w-2xl w-full rounded-3xl p-8 transform scale-95 opacity-0 transition-all duration-300" id="serviceModalContent">
+                <button onclick="closeModal('serviceModal')" class="absolute top-4 right-4 text-gray-400 hover:text-white">
+                    <i class="fas fa-times text-2xl"></i>
+                </button>
+                <div id="serviceModalBody"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="projectModal" class="fixed inset-0 z-50 hidden">
+        <div class="absolute inset-0 bg-black/80 backdrop-blur-sm" onclick="closeModal('projectModal')"></div>
+        <div class="absolute inset-0 flex items-center justify-center p-4">
+            <div class="glass max-w-3xl w-full rounded-3xl p-8 transform scale-95 opacity-0 transition-all duration-300" id="projectModalContent">
+                <button onclick="closeModal('projectModal')" class="absolute top-4 right-4 text-gray-400 hover:text-white">
+                    <i class="fas fa-times text-2xl"></i>
+                </button>
+                <div id="projectModalBody"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('active');
+        }
+
+        // Scroll Reveal Animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    
+                    // Animate skill bars
+                    if (entry.target.querySelector('.skill-progress')) {
+                        entry.target.querySelectorAll('.skill-progress').forEach(bar => {
+                            const width = bar.getAttribute('data-width');
+                            setTimeout(() => {
+                                bar.style.width = width;
+                            }, 200);
+                        });
+                    }
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Typewriter Effect
+        const words = ['Starts Here', 'Made Simple', 'Without Stress', 'Planned Right'];
+        let wordIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        const typewriterElement = document.getElementById('typewriter');
+
+        function typeWriter() {
+            const currentWord = words[wordIndex];
+            
+            if (isDeleting) {
+                typewriterElement.textContent = currentWord.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                typewriterElement.textContent = currentWord.substring(0, charIndex + 1);
+                charIndex++;
+            }
+
+            let typeSpeed = isDeleting ? 50 : 100;
+
+            if (!isDeleting && charIndex === currentWord.length) {
+                typeSpeed = 2000;
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                wordIndex = (wordIndex + 1) % words.length;
+                typeSpeed = 500;
+            }
+
+            setTimeout(typeWriter, typeSpeed);
+        }
+
+        setTimeout(typeWriter, 1000);
+
+        // Portfolio Filter
+        function filterPortfolio(category) {
+            const items = document.querySelectorAll('.portfolio-item');
+            const buttons = document.querySelectorAll('[data-filter]');
+            
+            buttons.forEach(btn => {
+                if (btn.getAttribute('data-filter') === category) {
+                    btn.classList.add('bg-teal-500/20', 'text-teal-400', 'border-teal-500/30');
+                    btn.classList.remove('glass', 'text-gray-400', 'border-white/10');
+                } else {
+                    btn.classList.remove('bg-teal-500/20', 'text-teal-400', 'border-teal-500/30');
+                    btn.classList.add('glass', 'text-gray-400', 'border-white/10');
+                }
+            });
+            
+            items.forEach(item => {
+                if (category === 'all' || item.getAttribute('data-category') === category) {
+                    item.style.display = 'block';
+                    setTimeout(() => {
+                        item.style.opacity = '1';
+                        item.style.transform = 'translateY(0)';
+                    }, 50);
+                } else {
+                    item.style.opacity = '0';
+                    item.style.transform = 'translateY(20px)';
+                    setTimeout(() => {
+                        item.style.display = 'none';
+                    }, 300);
+                }
+            });
+        }
+
+        // Service Detail Modal
+        const serviceDetails = {
+            itinerary: {
+                title: 'Itinerary Planning',
+                icon: 'fa-route',
+                color: 'teal',
+                content: `
+                    <h3 class="text-2xl font-bold mb-4 text-white">Detailed Itinerary Planning Services</h3>
+                    <div class="space-y-4 text-gray-300">
+                        <p>I create comprehensive day-by-day itineraries that maximize your time and minimize stress. Each plan includes:</p>
+                        <ul class="space-y-2 ml-4">
+                            <li class="flex items-start space-x-2"><i class="fas fa-check-circle text-teal-400 mt-1"></i><span>Optimized daily schedules with realistic timing</span></li>
+                            <li class="flex items-start space-x-2"><i class="fas fa-check-circle text-teal-400 mt-1"></i><span>Local transportation options and routes</span></li>
+                            <li class="flex items-start space-x-2"><i class="fas fa-check-circle text-teal-400 mt-1"></i><span>Restaurant reservations and dietary accommodation</span></li>
+                            <li class="flex items-start space-x-2"><i class="fas fa-check-circle text-teal-400 mt-1"></i><span>Backup plans for weather or closures</span></li>
+                            <li class="flex items-start space-x-2"><i class="fas fa-check-circle text-teal-400 mt-1"></i><span>Cultural events and seasonal activities</span></li>
+                        </ul>
+                        <div class="mt-6 p-4 bg-teal-500/10 rounded-xl border border-teal-500/20">
+                            <p class="text-sm text-teal-300 font-semibold mb-2">Sample Deliverable:</p>
+                            <p class="text-sm text-gray-400">A 14-day Japan itinerary with hyperlinked Google Maps, booking confirmations, PDF guidebook, and day-by-day mobile-friendly schedule.</p>
+                        </div>
+                    </div>
+                `
+            },
+            booking: {
+                title: 'Booking Management',
+                icon: 'fa-ticket-alt',
+                color: 'amber',
+                content: `
+                    <h3 class="text-2xl font-bold mb-4 text-white">End-to-End Booking Management</h3>
+                    <div class="space-y-4 text-gray-300">
+                        <p>I handle all reservation logistics, ensuring you get the best rates and flexible cancellation policies:</p>
+                        <ul class="space-y-2 ml-4">
+                            <li class="flex items-start space-x-2"><i class="fas fa-check-circle text-amber-400 mt-1"></i><span>Flight comparison across multiple platforms</span></li>
+                            <li class="flex items-start space-x-2"><i class="fas fa-check-circle text-amber-400 mt-1"></i><span>Hotel/Villa research with review analysis</span></li>
+                            <li class="flex items-start space-x-2"><i class="fas fa-check-circle text-amber-400 mt-1"></i><span>Activity and tour bookings</span></li>
+                            <li class="flex items-start space-x-2"><i class="fas fa-check-circle text-amber-400 mt-1"></i><span>Car rental and transfer arrangements</span></li>
+                            <li class="flex items-start space-x-2"><i class="fas fa-check-circle text-amber-400 mt-1"></i><span>Travel insurance coordination</span></li>
+                        </ul>
+                        <div class="mt-6 p-4 bg-amber-500/10 rounded-xl border border-amber-500/20">
+                            <p class="text-sm text-amber-300 font-semibold mb-2">Price Guarantee:</p>
+                            <p class="text-sm text-gray-400">I monitor prices post-booking and rebook if rates drop (where policy permits), saving clients an average of 15% on accommodations.</p>
+                        </div>
+                    </div>
+                `
+            },
+            research: {
+                title: 'Travel Research',
+                icon: 'fa-search-location',
+                color: 'pink',
+                content: `
+                    <h3 class="text-2xl font-bold mb-4 text-white">Comprehensive Destination Research</h3>
+                    <div class="space-y-4 text-gray-300">
+                        <p>Stay informed with detailed research reports covering all aspects of your destination:</p>
+                        <ul class="space-y-2 ml-4">
+                            <li class="flex items-start space-x-2"><i class="fas fa-check-circle text-pink-400 mt-1"></i><span>Current entry requirements and visa processes</span></li>
+                            <li class="flex items-start space-x-2"><i class="fas fa-check-circle text-pink-400 mt-1"></i><span>Health and vaccination requirements</span></li>
+                            <li class="flex items-start space-x-2"><i class="fas fa-check-circle text-pink-400 mt-1"></i><span>Local customs and etiquette guides</span></li>
+                            <li class="flex items-start space-x-2"><i class="fas fa-check-circle text-pink-400 mt-1"></i><span>Safety advisories and neighborhood guides</span></li>
+                            <li class="flex items-start space-x-2"><i class="fas fa-check-circle text-pink-400 mt-1"></i><span>Currency, tipping culture, and budget estimates</span></li>
+                        </ul>
+                        <div class="mt-6 p-4 bg-pink-500/10 rounded-xl border border-pink-500/20">
+                            <p class="text-sm text-pink-300 font-semibold mb-2">Research Package:</p>
+                            <p class="text-sm text-gray-400">Receive a 10-page destination guide with emergency contacts, translated phrases, packing lists, and insider tips from local contacts.</p>
+                        </div>
+                    </div>
+                `
+            }
+        };
+
+        function showServiceDetail(service) {
+            const modal = document.getElementById('serviceModal');
+            const content = document.getElementById('serviceModalContent');
+            const body = document.getElementById('serviceModalBody');
+            
+            body.innerHTML = serviceDetails[service].content;
+            modal.classList.remove('hidden');
+            
+            setTimeout(() => {
+                content.classList.remove('scale-95', 'opacity-0');
+                content.classList.add('scale-100', 'opacity-100');
+            }, 10);
+        }
+
+        // Project Detail Modal
+        const projectDetails = {
+            japan: {
+                title: '2-Week Japan Explorer',
+                image: 'https://kimi-web-img.moonshot.cn/img/www.mapog.com/8a6ccd222bc40fbbc732d1ff8af43955edfe71c0.jpg',
+                content: `
+                    <div class="space-y-4">
+                        <img src="https://kimi-web-img.moonshot.cn/img/www.mapog.com/8a6ccd222bc40fbbc732d1ff8af43955edfe71c0.jpg" class="w-full h-64 object-cover rounded-2xl mb-4">
+                        <h3 class="text-2xl font-bold text-white">2-Week Japan Explorer</h3>
+                        <div class="flex space-x-4 text-sm text-gray-400 mb-4">
+                            <span class="px-3 py-1 bg-teal-500/20 rounded-full text-teal-400">Leisure</span>
+                            <span><i class="fas fa-calendar mr-1"></i>14 Days</span>
+                            <span><i class="fas fa-map-marker-alt mr-1"></i>Tokyo, Kyoto, Osaka, Nara, Hakone</span>
+                        </div>
+                        <p class="text-gray-300">A comprehensive itinerary for a family of four exploring Japan's cultural highlights and modern attractions.</p>
+                        <div class="grid md:grid-cols-2 gap-4 mt-4">
+                            <div class="p-4 bg-white/5 rounded-xl">
+                                <h4 class="font-semibold text-amber-400 mb-2">Challenges</h4>
+                                <ul class="text-sm text-gray-400 space-y-1">
+                                    <li>• Language barriers</li>
+                                    <li>• Complex train system</li>
+                                    <li>• Mixed dietary requirements</li>
+                                </ul>
+                            </div>
+                            <div class="p-4 bg-white/5 rounded-xl">
+                                <h4 class="font-semibold text-teal-400 mb-2">Solutions</h4>
+                                <ul class="text-sm text-gray-400 space-y-1">
+                                    <li>• Pre-booked English guides</li>
+                                    <li>• JR Pass optimization</li>
+                                    <li>• Vegetarian restaurant list</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            europe: {
+                title: 'Executive European Tour',
+                image: 'https://kimi-web-img.moonshot.cn/img/cdn.prod.website-files.com/2993bb5b9467842011354487a5b290e71b4c08f4.webp',
+                content: `
+                    <div class="space-y-4">
+                        <img src="https://kimi-web-img.moonshot.cn/img/cdn.prod.website-files.com/2993bb5b9467842011354487a5b290e71b4c08f4.webp" class="w-full h-64 object-cover rounded-2xl mb-4">
+                        <h3 class="text-2xl font-bold text-white">Executive European Business Tour</h3>
+                        <div class="flex space-x-4 text-sm text-gray-400 mb-4">
+                            <span class="px-3 py-1 bg-blue-500/20 rounded-full text-blue-400">Business</span>
+                            <span><i class="fas fa-calendar mr-1"></i>5 Days</span>
+                            <span><i class="fas fa-briefcase mr-1"></i>8 Meetings</span>
+                        </div>
+                        <p class="text-gray-300">High-pressure business trip coordination across three major European cities with tight schedules and VIP requirements.</p>
+                        <div class="space-y-3 mt-4">
+                            <div class="flex items-center justify-between p-3 bg-white/5 rounded-lg">
+                                <span class="text-gray-300">London Meetings</span>
+                                <span class="text-teal-400">3 sites</span>
+                            </div>
+                            <div class="flex items-center justify-between p-3 bg-white/5 rounded-lg">
+                                <span class="text-gray-300">Paris Conference</span>
+                                <span class="text-teal-400">2 days</span>
+                            </div>
+                            <div class="flex items-center justify-between p-3 bg-white/5 rounded-lg">
+                                <span class="text-gray-300">Berlin Factory Visit</span>
+                                <span class="text-teal-400">1 day</span>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            bali: {
+                title: 'Bali Wellness Retreat',
+                image: 'https://kimi-web-img.moonshot.cn/img/res.cloudinary.com/ce9fba49fdcf7fed2b0a4ad76e5ed0cf4c0006e0.jpg',
+                content: `
+                    <div class="space-y-4">
+                        <img src="https://kimi-web-img.moonshot.cn/img/res.cloudinary.com/ce9fba49fdcf7fed2b0a4ad76e5ed0cf4c0006e0.jpg" class="w-full h-64 object-cover rounded-2xl mb-4">
+                        <h3 class="text-2xl font-bold text-white">Bali Group Wellness Retreat</h3>
+                        <div class="flex space-x-4 text-sm text-gray-400 mb-4">
+                            <span class="px-3 py-1 bg-pink-500/20 rounded-full text-pink-400">Group</span>
+                            <span><i class="fas fa-users mr-1"></i>12 Participants</span>
+                            <span><i class="fas fa-home mr-1"></i>3 Villas</span>
+                        </div>
+                        <p class="text-gray-300">Coordinated a 7-day wellness retreat including yoga sessions, spa treatments, and cultural experiences for a corporate team.</p>
+                        <div class="grid grid-cols-3 gap-3 mt-4">
+                            <div class="text-center p-3 bg-white/5 rounded-xl">
+                                <i class="fas fa-spa text-pink-400 text-2xl mb-2"></i>
+                                <p class="text-xs text-gray-400">Daily Yoga</p>
+                            </div>
+                            <div class="text-center p-3 bg-white/5 rounded-xl">
+                                <i class="fas fa-utensils text-pink-400 text-2xl mb-2"></i>
+                                <p class="text-xs text-gray-400">Private Chef</p>
+                            </div>
+                            <div class="text-center p-3 bg-white/5 rounded-xl">
+                                <i class="fas fa-bus text-pink-400 text-2xl mb-2"></i>
+                                <p class="text-xs text-gray-400">Transport</p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            }
+        };
+
+        function showProjectDetail(project) {
+            const modal = document.getElementById('projectModal');
+            const content = document.getElementById('projectModalContent');
+            const body = document.getElementById('projectModalBody');
+            
+            body.innerHTML = projectDetails[project].content;
+            modal.classList.remove('hidden');
+            
+            setTimeout(() => {
+                content.classList.remove('scale-95', 'opacity-0');
+                content.classList.add('scale-100', 'opacity-100');
+            }, 10);
+        }
+
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            const content = modal.querySelector('div[class*="transform"]');
+            
+            content.classList.remove('scale-100', 'opacity-100');
+            content.classList.add('scale-95', 'opacity-0');
+            
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+
+        // Form Handling
+        function handleSubmit(e) {
+            e.preventDefault();
+            const btn = document.getElementById('submitBtn');
+            const originalContent = btn.innerHTML;
+            
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i><span>Sending...</span>';
+            btn.disabled = true;
+            
+            setTimeout(() => {
+                btn.innerHTML = '<i class="fas fa-check"></i><span>Message Sent!</span>';
+                btn.classList.remove('btn-primary');
+                btn.classList.add('bg-green-600');
+                
+                setTimeout(() => {
+                    document.getElementById('contactForm').reset();
+                    btn.innerHTML = originalContent;
+                    btn.classList.add('btn-primary');
+                    btn.classList.remove('bg-green-600');
+                    btn.disabled = false;
+                }, 3000);
+            }, 2000);
+        }
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Navbar Background on Scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('bg-slate-900/90');
+            } else {
+                nav.classList.remove('bg-slate-900/90');
+            }
+        });
+    </script>
+</body>
+</html>
